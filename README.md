@@ -1,17 +1,15 @@
-# Мини-сервис статей
+# article_service
 
-Веб-сервис на Django для просмотра, создания, редактирования и удаления статей + простой JSON API.
+Практическая работа на Django. Небольшой сервис для просмотра, создания, редактирования и удаления статей, плюс простое API на JSON.
 
-## Ссылки
+Основные ссылки после запуска:
+- http://127.0.0.1:8000/articles/ - список статей
+- http://127.0.0.1:8000/articles/create/ - создать статью
+- http://127.0.0.1:8000/articles/1/edit/ - редактировать статью (вместо 1 нужный id)
+- http://127.0.0.1:8000/api/articles/ - API для списка и создания (GET, POST)
+- http://127.0.0.1:8000/api/articles/1/ - API для одной статьи (GET, PUT, DELETE)
 
-- http://127.0.0.1:8000/articles/ — список статей
-- http://127.0.0.1:8000/articles/create/ — создание статьи
-- http://127.0.0.1:8000/articles/1/edit/ — редактирование статьи
-- http://127.0.0.1:8000/api/articles/ — API (GET, POST)
-- http://127.0.0.1:8000/api/articles/1/ — API одной статьи (GET, PUT, DELETE)
-
-## Запуск
-
+Как запустить:
 ```bash
 python3 -m venv venv
 source venv/bin/activate
@@ -20,12 +18,8 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-## Примеры запросов к API
-
+Проверка API через curl:
 ```bash
 curl http://127.0.0.1:8000/api/articles/
-
-curl -X POST http://127.0.0.1:8000/api/articles/ \
-     -H "Content-Type: application/json" \
-     -d '{"title": "Новая статья", "content": "Текст статьи"}'
+curl -X POST http://127.0.0.1:8000/api/articles/ -H "Content-Type: application/json" -d '{"title": "Тестовая статья", "content": "Текст статьи"}'
 ```
