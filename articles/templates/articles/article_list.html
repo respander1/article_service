@@ -1,0 +1,28 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<h1>Список статей</h1>
+
+{% for article in articles %}
+    <div class="article">
+        <h2>#{{ article.id }} {{ article.title }}</h2>
+        <p>{{ article.content|linebreaksbr }}</p>
+        <div class="meta">
+            Создана: {{ article.created_at|date:"d.m.Y H:i" }}
+            {% if article.updated_at|date:"U" != article.created_at|date:"U" %}
+                | Изменена: {{ article.updated_at|date:"d.m.Y H:i" }}
+            {% endif %}
+        </div>
+        <div class="actions">
+            <a href="{% url 'article_edit' article.pk %}">Редактировать</a>
+            <form method="post" action="{% url 'article_delete' article.pk %}"
+                  onsubmit="return confirm('Удалить статью?');">
+                {% csrf_token %}
+                <button type="submit">Удалить</button>
+            </form>
+        </div>
+    </div>
+{% empty %}
+    <p>Статей пока нет. <a href="{% url 'article_create' %}">Создать первую статью</a>.</p>
+{% endfor %}
+{% endblock %}
